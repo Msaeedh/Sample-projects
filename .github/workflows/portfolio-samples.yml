@@ -1,9 +1,9 @@
 name: Portfolio sample builds
 on:
   push:
-    paths: ['qt-telemetry-dashboard/**', 'cpp-release-workflow/**', '.github/workflows/portfolio-samples.yml']
+    paths: ['qt-telemetry-dashboard/**', 'cpp-release-workflow/**', 'qt-calculator/**', 'qt-snake/**', 'qt-tic-tac-toe/**', 'qt-minesweeper/**', '.github/workflows/portfolio-samples.yml']
   pull_request:
-    paths: ['qt-telemetry-dashboard/**', 'cpp-release-workflow/**', '.github/workflows/portfolio-samples.yml']
+    paths: ['qt-telemetry-dashboard/**', 'cpp-release-workflow/**', 'qt-calculator/**', 'qt-snake/**', 'qt-tic-tac-toe/**', 'qt-minesweeper/**', '.github/workflows/portfolio-samples.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,3 +33,17 @@ jobs:
           name: log-tally-${{ matrix.os }}
           path: packages/*
           if-no-files-found: error
+  desktop-demos:
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [qt-calculator, qt-snake, qt-tic-tac-toe, qt-minesweeper]
+    runs-on: ubuntu-24.04
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y qt6-base-dev
+      - run: cmake -S ${{ matrix.project }} -B build/desktop -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build/desktop --parallel
+      - run: ctest --test-dir build/desktop --output-on-failure --no-tests=error

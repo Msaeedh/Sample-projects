@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.20)
+project(TicTacToe VERSION 1.0 LANGUAGES CXX)
+
+option(BUILD_DESKTOP_APP "Build the Qt Widgets app" ON)
+
+add_library(tictactoe_core src/game.cpp)
+target_compile_features(tictactoe_core PUBLIC cxx_std_17)
+target_include_directories(tictactoe_core PUBLIC src)
+
+if(BUILD_DESKTOP_APP)
+    find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets)
+    add_executable(qt-tic-tac-toe src/main.cpp)
+    target_link_libraries(qt-tic-tac-toe PRIVATE tictactoe_core Qt6::Widgets)
+    set_target_properties(qt-tic-tac-toe PROPERTIES WIN32_EXECUTABLE TRUE)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(tictactoe_tests tests/game_tests.cpp)
+    target_link_libraries(tictactoe_tests PRIVATE tictactoe_core)
+    add_test(NAME ttt-core COMMAND tictactoe_tests)
+    if(BUILD_DESKTOP_APP)
+        add_test(NAME ttt-ui COMMAND qt-tic-tac-toe --smoke)
+        set_tests_properties(ttt-ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 10)
+    endif()
+endif()

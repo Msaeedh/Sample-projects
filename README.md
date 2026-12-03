@@ -11,6 +11,19 @@ Desktop and build-workflow examples in Qt and C++. Start with ChatRoom for a TCP
 
 The telemetry dashboard and Log Tally are assistant-built portfolio demos. They contain no company code or data.
 
+## Calculator and classic games
+
+Four self-contained Qt Widgets projects. Open a project’s `CMakeLists.txt` in Qt Creator, select a desktop Qt 6 kit, and build and run it. Each project README has the controls and test commands.
+
+| Project | What to try |
+| --- | --- |
+| [Calculator](qt-calculator/) | Simple and Engineering modes, with keyboard input and clear error messages. |
+| [Snake](qt-snake/) | Classic grid-based play with keyboard controls, scoring, pause, and restart. |
+| [Tic-Tac-Toe](qt-tic-tac-toe/) | Local two-player play with clear turn, win, and draw states. |
+| [Minesweeper](qt-minesweeper/) | First-click safety, flags, and automatic reveal of empty areas. |
+
+These four demos were built with Jarvis and contain no company code or data.
+
 ## Build and try ChatRoom
 
 1. Open `ChatRoom/CMakeLists.txt` in Qt Creator with a desktop Qt 6.4+ kit that includes Qt Quick and Qt Network. Build the `appChatRoom` target.
