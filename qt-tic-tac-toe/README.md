@@ -2,6 +2,12 @@
 
 A local two-player Qt Widgets game with highlighted winning cells, a session scoreboard, and keyboard-accessible controls. X starts each round. The scoreboard keeps wins and draws until you select **Clear scores** or close the app.
 
+## Preview
+
+<img src="docs/winning-round.png" alt="Tic-Tac-Toe highlights three X marks across the top row and shows one X win" width="350">
+
+X has just won across the top row. The three winning squares are highlighted and the session scoreboard records the win. Select **New round** to play again without clearing the scores.
+
 ## Run
 
 Open `CMakeLists.txt` in Qt Creator with a desktop Qt 6.4+ kit, then build and run **qt-tic-tac-toe**. Or build from a command prompt with CMake 3.20+ and a C++17 compiler:

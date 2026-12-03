@@ -2,6 +2,13 @@
 
 A Qt 6/C++ desktop calculator with a full-width editable expression and two switchable layouts. **Simple** covers arithmetic, signed decimals, and parentheses. **Engineering** adds powers, trigonometry, square root, logarithms, exponentials, constants, and an optional engineering notation display.
 
+## Preview
+
+| Simple mode | Engineering mode |
+| --- | --- |
+| <img src="docs/simple-mode.png" alt="Simple calculator showing (48 + 12) / 5 = 12" width="240"> | <img src="docs/engineering-mode.png" alt="Engineering calculator showing sin(30) + sqrt(225) = 15.5 in degree mode" width="240"> |
+| The compact keypad keeps everyday arithmetic close at hand. Try `(48 + 12) / 5` to get `12`. | Switch to **Engineering** for functions and angle units. With **Degrees** selected, `sin(30) + sqrt(225)` gives `15.5`. |
+
 ## Run it
 
 Open `CMakeLists.txt` in Qt Creator with a desktop Qt 6.4+ kit, then build and run **engineering-calculator**. Alternatively, use CMake 3.16+, a C++17 compiler, and an installed Qt 6 Widgets development kit:
