@@ -1,0 +1,35 @@
+function(check expected_status expected_text channel)
+    set(options)
+    set(one_value INPUT_FILE)
+    set(multi_value ARGS)
+    cmake_parse_arguments(CHECK "${options}" "${one_value}" "${multi_value}" ${ARGN})
+    if(DEFINED CHECK_INPUT_FILE)
+        set(input_args INPUT_FILE "${CHECK_INPUT_FILE}")
+    else()
+        set(input_args "")
+    endif()
+
+    execute_process(COMMAND "${PROGRAM}" ${CHECK_ARGS} ${input_args}
+        RESULT_VARIABLE status OUTPUT_VARIABLE stdout ERROR_VARIABLE stderr
+        OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE)
+
+    if(NOT status STREQUAL "${expected_status}")
+        message(FATAL_ERROR "Expected exit ${expected_status}, got ${status}: ${stderr}")
+    endif()
+    if(NOT "${${channel}}" STREQUAL "${expected_text}")
+        message(FATAL_ERROR "Unexpected ${channel}: '${${channel}}' (expected '${expected_text}')")
+    endif()
+endfunction()
+
+set(expected [=[{"INFO":3,"WARN":1,"ERROR":1,"DEBUG":1,"OTHER":2,"total":8}]=])
+check(0 "${expected}" stdout ARGS "${SAMPLE}")
+check(0 "${expected}" stdout INPUT_FILE "${SAMPLE}")
+check(0 "${expected}" stdout ARGS - INPUT_FILE "${SAMPLE}")
+check(0 "log-tally ${VERSION}" stdout ARGS --version)
+check(1 "log-tally: cannot open '${SAMPLE}.missing'" stderr ARGS "${SAMPLE}.missing")
+check(2 "log-tally: unknown option '--bad-option'" stderr ARGS --bad-option)
+
+set(empty "${CMAKE_CURRENT_BINARY_DIR}/log-tally-empty-input.log")
+file(WRITE "${empty}" " \t\r\n\n")
+check(0 [=[{"INFO":0,"WARN":0,"ERROR":0,"DEBUG":0,"OTHER":0,"total":0}]=] stdout ARGS "${empty}")
+file(REMOVE "${empty}")

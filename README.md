@@ -1,11 +1,15 @@
 # Qt / C++ Desktop Samples
 
-Two small Qt Quick applications that exercise TCP networking from a desktop UI. Start with ChatRoom for a complete host/client walkthrough.
+Desktop and build-workflow examples in Qt and C++. Start with ChatRoom for a TCP walkthrough, or the Telemetry Dashboard for a demo that needs no serial hardware.
 
 | Project | What to look at |
 | --- | --- |
 | [ChatRoom](ChatRoom/) | One Qt Quick app can host or join a TCP connection. The C++ backend uses `QTcpServer` and `QTcpSocket`; the UI shows connection status and timestamped messages. |
 | [Mirror TCP](Mirror_TCP/) | A client keypad sends button input over TCP to a separate calculator display. See the [client](Mirror_TCP/practice_tcp_client/) and [server](Mirror_TCP/practice_tcp_server/). |
+| [Qt Telemetry Dashboard](qt-telemetry-dashboard/) | Qt Widgets serial telemetry with a built-in simulator, live traces, CSV export, and a screenshot from the running app. |
+| [Log Tally](cpp-release-workflow/) | C++17 CLI with CMake, CTest, versioned packages, and SHA-256 checksums. |
+
+The telemetry dashboard and Log Tally are assistant-built portfolio demos. They contain no company code or data.
 
 ## Build and try ChatRoom
 

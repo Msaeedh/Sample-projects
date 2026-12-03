@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.16)
+project(TelemetryDashboard VERSION 1.0 LANGUAGES CXX)
+
+option(BUILD_DASHBOARD "Build the Qt desktop application" ON)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(telemetry_core src/telemetry.cpp)
+target_include_directories(telemetry_core PUBLIC src)
+
+if(BUILD_DASHBOARD)
+  find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets SerialPort)
+  add_executable(telemetry-dashboard src/main.cpp)
+  target_link_libraries(telemetry-dashboard PRIVATE telemetry_core Qt6::Widgets Qt6::SerialPort)
+  set_target_properties(telemetry-dashboard PROPERTIES WIN32_EXECUTABLE TRUE)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(telemetry-tests tests/telemetry_tests.cpp)
+  target_link_libraries(telemetry-tests PRIVATE telemetry_core)
+  add_test(NAME telemetry-core COMMAND telemetry-tests)
+  if(BUILD_DASHBOARD)
+    add_test(NAME dashboard-smoke COMMAND telemetry-dashboard --smoke)
+    set_tests_properties(dashboard-smoke PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 10)
+  endif()
+endif()

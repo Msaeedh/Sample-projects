@@ -1,0 +1,22 @@
+name: Build and test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt Widgets and Serial Port
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qt6-base-dev qt6-serialport-dev
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+      - name: Test decoder and desktop simulator
+        run: ctest --test-dir build --output-on-failure

@@ -1,0 +1,9 @@
+INFO Start
+
+WARN Telemetry delayed
+ERROR Timeout
+  INFO Retry
+DEBUG Internal status
+INFO
+UNKNOWN Everything else
+WARNING Not a supported spelling

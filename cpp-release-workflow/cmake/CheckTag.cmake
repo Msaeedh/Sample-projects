@@ -1,0 +1,10 @@
+set(tag "$ENV{RELEASE_TAG}")
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/../CMakeLists.txt" declaration
+    REGEX "^project\\(LogTally VERSION [0-9]+\\.[0-9]+\\.[0-9]+ LANGUAGES CXX\\)$")
+if(NOT declaration MATCHES "VERSION ([0-9]+\\.[0-9]+\\.[0-9]+)")
+    message(FATAL_ERROR "Could not read the LogTally project version")
+endif()
+set(expected "v${CMAKE_MATCH_1}")
+if(NOT tag STREQUAL expected)
+    message(FATAL_ERROR "Tag '${tag}' does not match the project version; expected '${expected}'")
+endif()
