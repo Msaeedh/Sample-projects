@@ -1,1 +1,26 @@
-A few sample projects of my work
+# Qt / C++ Desktop Samples
+
+Two small Qt Quick applications that exercise TCP networking from a desktop UI. Start with ChatRoom for a complete host/client walkthrough.
+
+| Project | What to look at |
+| --- | --- |
+| [ChatRoom](ChatRoom/) | One Qt Quick app can host or join a TCP connection. The C++ backend uses `QTcpServer` and `QTcpSocket`; the UI shows connection status and timestamped messages. |
+| [Mirror TCP](Mirror_TCP/) | A client keypad sends button input over TCP to a separate calculator display. See the [client](Mirror_TCP/practice_tcp_client/) and [server](Mirror_TCP/practice_tcp_server/). |
+
+## Build and try ChatRoom
+
+1. Open `ChatRoom/CMakeLists.txt` in Qt Creator with a desktop Qt 6.4+ kit that includes Qt Quick and Qt Network. Build the `appChatRoom` target.
+2. Launch two instances with different display names. In the first, open Settings and enable **this device is the server**. Click **Start server**, then promptly click **Connect** in the other window (host `127.0.0.1`, port `9009`).
+3. Send a message from each window and check that the other window receives it.
+
+The projects link `Qt6::Network`. If a clean CMake configure reports that `Qt6::Network` is missing, make sure Qt Network is installed in the selected kit and add `Network` alongside `Quick` in that project's `find_package` components.
+
+## Try Mirror TCP
+
+Open each subproject's `CMakeLists.txt` separately in Qt Creator. Start `apppractice_tcp_server` first, then `apppractice_tcp_client`; click **Connect** in the client to connect to `127.0.0.1:9009`. Enter calculator input in the client and watch the server-side display. Close ChatRoom first if its host is already using that port.
+
+These are local development demos. Try them on a trusted machine or network.
+
+## License
+
+[MIT](LICENSE)
