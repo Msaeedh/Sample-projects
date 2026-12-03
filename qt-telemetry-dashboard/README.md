@@ -4,7 +4,11 @@ A Qt 6 / C++ desktop sample that reads newline-delimited telemetry from a serial
 
 This is an original, assistant-built portfolio demo for Saeed Nazerian to review. It contains no company code or data.
 
-![Running simulator showing live temperature and signal charts and the CSV export control](docs/simulator.png)
+## Preview
+
+<img src="docs/simulator-live.png" alt="The live simulator plots temperature and signal with sample 119 and zero rejected frames" width="720">
+
+This is the dashboard after 120 simulated readings. The green trace shows temperature and the blue trace shows signal. Select **Export CSV** to save the readings currently on screen. No serial hardware is needed for this view.
 
 ## Try it in under a minute
 
