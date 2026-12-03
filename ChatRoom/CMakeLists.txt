@@ -1,48 +1,25 @@
 cmake_minimum_required(VERSION 3.16)
+project(ChatRoom VERSION 1.0 LANGUAGES CXX)
 
-project(ChatRoom VERSION 0.1 LANGUAGES CXX)
-
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-find_package(Qt6 6.4 REQUIRED COMPONENTS Quick )
-
+find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 Network)
 qt_standard_project_setup()
 
-qt_add_executable(appChatRoom
-    main.cpp
-)
+qt_add_executable(ChatRoom src/main.cpp src/chatsession.cpp src/chatsession.h)
+target_compile_features(ChatRoom PRIVATE cxx_std_17)
+target_link_libraries(ChatRoom PRIVATE
+    Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Network)
+qt_add_resources(ChatRoom chatroom_ui PREFIX "/chatroom" FILES
+    qml/Main.qml qml/ActionButton.qml qml/MessageBubble.qml)
+set_target_properties(ChatRoom PROPERTIES WIN32_EXECUTABLE TRUE MACOSX_BUNDLE TRUE)
 
-qt_add_qml_module(appChatRoom
-    URI ChatRoom
-    VERSION 1.0
-    QML_FILES
-        Main.qml
-    SOURCES
-        communicator.h
-        communicator.cpp
-    RESOURCES
-        "icons/menu.png"
-)
-
-# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
-# If you are developing for iOS or macOS you should consider setting an
-# explicit, fixed bundle identifier manually though.
-set_target_properties(appChatRoom PROPERTIES
-#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appChatRoom
-    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
-    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
-    MACOSX_BUNDLE TRUE
-    WIN32_EXECUTABLE TRUE
-)
-
-target_link_libraries(appChatRoom
-    PRIVATE Qt6::Quick
-    Qt6::Network
-)
-
-include(GNUInstallDirs)
-install(TARGETS appChatRoom
-    BUNDLE DESTINATION .
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
+include(CTest)
+if(BUILD_TESTING)
+    qt_add_executable(ChatRoomSessionTest tests/session_test.cpp src/chatsession.cpp src/chatsession.h)
+    target_compile_features(ChatRoomSessionTest PRIVATE cxx_std_17)
+    target_include_directories(ChatRoomSessionTest PRIVATE src)
+    target_link_libraries(ChatRoomSessionTest PRIVATE Qt6::Core Qt6::Network)
+    add_test(NAME ChatRoom.session COMMAND ChatRoomSessionTest)
+    add_test(NAME ChatRoom.window COMMAND ChatRoom --smoke)
+    set_tests_properties(ChatRoom.window PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
+endif()

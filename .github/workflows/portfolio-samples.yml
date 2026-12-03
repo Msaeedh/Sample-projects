@@ -1,9 +1,9 @@
 name: Portfolio sample builds
 on:
   push:
-    paths: ['qt-telemetry-dashboard/**', 'cpp-release-workflow/**', 'qt-calculator/**', 'qt-snake/**', 'qt-tic-tac-toe/**', 'qt-minesweeper/**', '.github/workflows/portfolio-samples.yml']
+    paths: ['qt-telemetry-dashboard/**', 'cpp-release-workflow/**', 'ChatRoom/**', 'Mirror_TCP/**', 'qt-calculator/**', 'qt-snake/**', 'qt-tic-tac-toe/**', 'qt-minesweeper/**', '.github/workflows/portfolio-samples.yml']
   pull_request:
-    paths: ['qt-telemetry-dashboard/**', 'cpp-release-workflow/**', 'qt-calculator/**', 'qt-snake/**', 'qt-tic-tac-toe/**', 'qt-minesweeper/**', '.github/workflows/portfolio-samples.yml']
+    paths: ['qt-telemetry-dashboard/**', 'cpp-release-workflow/**', 'ChatRoom/**', 'Mirror_TCP/**', 'qt-calculator/**', 'qt-snake/**', 'qt-tic-tac-toe/**', 'qt-minesweeper/**', '.github/workflows/portfolio-samples.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,3 +47,23 @@ jobs:
       - run: cmake -S ${{ matrix.project }} -B build/desktop -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build/desktop --parallel
       - run: ctest --test-dir build/desktop --output-on-failure --no-tests=error
+  networking-demos:
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ChatRoom, Mirror_TCP]
+    runs-on: ubuntu-24.04
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QT_QUICK_BACKEND: software
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y qt6-base-dev qt6-declarative-dev \
+            qml6-module-qtqml qml6-module-qtqml-models qml6-module-qtqml-workerscript \
+            qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtquick-controls \
+            qml6-module-qtquick-layouts qml6-module-qtquick-templates
+      - run: cmake -S ${{ matrix.project }} -B build/networking -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build/networking --parallel
+      - run: ctest --test-dir build/networking --output-on-failure --no-tests=error

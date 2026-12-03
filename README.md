@@ -4,8 +4,8 @@ Desktop and build-workflow examples in Qt and C++. Start with ChatRoom for a TCP
 
 | Project | What to look at |
 | --- | --- |
-| [ChatRoom](ChatRoom/) | One Qt Quick app can host or join a TCP connection. The C++ backend uses `QTcpServer` and `QTcpSocket`; the UI shows connection status and timestamped messages. |
-| [Mirror TCP](Mirror_TCP/) | A client sends expression text over TCP to a separate server display. See the [client](Mirror_TCP/practice_tcp_client/) and [server](Mirror_TCP/practice_tcp_server/). |
+| [ChatRoom](ChatRoom/) | Host or join a TCP chat from one app, with message bubbles, timestamps, and connection status. |
+| [Mirror TCP](Mirror_TCP/) | Two Qt Quick apps send and display expression text over TCP without evaluating it. |
 | [Qt Telemetry Dashboard](qt-telemetry-dashboard/) | Qt Widgets serial telemetry with a built-in simulator, live traces, CSV export, and a screenshot from the running app. |
 | [Log Tally](cpp-release-workflow/) | C++17 CLI with CMake, CTest, versioned packages, and SHA-256 checksums. |
 
@@ -24,19 +24,14 @@ Four self-contained Qt Widgets projects. Open a project’s `CMakeLists.txt` in 
 
 These four demos were built with Jarvis and contain no company code or data.
 
-## [Build and try ChatRoom](ChatRoom/)
+## Networking demos
 
-1. Open `ChatRoom/CMakeLists.txt` in Qt Creator with a desktop Qt 6.4+ kit that includes Qt Quick and Qt Network. Build the `appChatRoom` target.
-2. Launch two instances with different display names. In the first, open Settings and enable **this device is the server**. Click **Start server**, then promptly click **Connect** in the other window (host `127.0.0.1`, port `9009`).
-3. Send a message from each window and check that the other window receives it.
+Both projects use Qt Quick for the interface and asynchronous Qt Network code for the connection. Start with the project README for screenshots and a walkthrough:
 
-The projects link `Qt6::Network`. If a clean CMake configure reports that `Qt6::Network` is missing, make sure Qt Network is installed in the selected kit and add `Network` alongside `Quick` in that project's `find_package` components.
+- [ChatRoom](ChatRoom/): run two instances, host from one, join from the other, and exchange messages.
+- [Mirror TCP](Mirror_TCP/): run the server and client, then send an expression to the server display. It mirrors the text without evaluating it.
 
-## [Try Mirror TCP](Mirror_TCP/)
-
-Open each subproject's `CMakeLists.txt` separately in Qt Creator. Start `apppractice_tcp_server` first, then `apppractice_tcp_client`; click **Connect** in the client to connect to `127.0.0.1:9009`. Enter an expression in the client, click **Send**, and watch the server display the same text without evaluating it. Close ChatRoom first if its host is already using that port.
-
-These are local development demos. Try them on a trusted machine or network.
+Each folder has its own `CMakeLists.txt` for Qt Creator and CTest checks. Open one at a time with a desktop Qt 6.4+ kit that includes Qt Quick, Qt Quick Controls, and Qt Network.
 
 ## License
 
